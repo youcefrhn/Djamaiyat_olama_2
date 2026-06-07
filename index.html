@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دراسة مقارنة: منهج سيد قطب وجمعية العلماء المسلمين الجزائريين</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a3a2a;
+    --secondary: #2d6a4f;
+    --accent: #b5893a;
+    --accent-light: #d4a855;
+    --bg: #ffffff;
+    --bg-light: #f8f6f1;
+    --bg-section: #fafaf8;
+    --text: #1c1c1c;
+    --text-mid: #3a3a3a;
+    --text-light: #6a6a6a;
+    --border: #d9d0bc;
+    --border-light: #ede8dc;
+    --red-warn: #8b1a1a;
+    --red-light: #fdf2f2;
+    --green-ok: #1a4a2a;
+    --green-light: #f0f7f2;
+    --shadow: 0 2px 16px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.10);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', 'Amiri', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+    font-size: 16px;
+  }
+
+  /* ─── COVER PAGE ─── */
+  .cover {
+    background: var(--primary);
+    color: white;
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    page-break-after: always; /* فرض انتقال لصفحة جديدة بعد الغلاف */
+    break-after: page;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: -80px;
+    width: 320px; height: 320px;
+    border: 60px solid rgba(181,137,58,0.18);
+    border-radius: 50%;
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border: 40px solid rgba(181,137,58,0.12);
+    border-radius: 50%;
+  }
+  .cover-badge {
+    display: inline-block;
+    background: rgba(181,137,58,0.25);
+    border: 1px solid var(--accent);
+    color: var(--accent-light);
+    padding: 6px 22px;
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 36px;
+    font-family: 'Cairo', sans-serif;
+  }
+  .cover h1 {
+    font-family: 'Amiri', serif;
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+  .cover h2 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+  }
+  .cover-divider {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    margin: 0 auto 40px;
+  }
+  .cover-meta {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .cover-meta-item {
+    text-align: center;
+  }
+  .cover-meta-item .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .cover-meta-item .value {
+    font-size: 16px;
+    color: var(--accent-light);
+    font-weight: 600;
+  }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ─── TABLE OF CONTENTS ─── */
+  .toc-section {
+    background: var(--bg-light);
+    border-bottom: 2px solid var(--border);
+    padding: 60px 0;
+    page-break-after: always; /* الفهرس في صفحة مستقلة */
+    break-after: page;
+  }
+  .toc-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 40px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 50px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--border);
+    color: var(--text-mid);
+    font-size: 15px;
+  }
+  .toc-num {
+    background: var(--primary);
+    color: white;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ─── SECTIONS ─── */
+  .study-section {
+    padding: 60px 0;
+    border-bottom: 1px solid var(--border-light);
+    page-break-inside: avoid; /* محاولة منع انقسام الفقرات الحركية داخل الصفحة الواحدة */
+    break-inside: avoid;
+  }
+  .study-section:last-child { border-bottom: none; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  .section-num {
+    background: var(--primary);
+    color: var(--accent-light);
+    font-size: 1.6rem;
+    font-weight: 900;
+    width: 60px; height: 60px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-family: 'Cairo', sans-serif;
+  }
+  .section-title-wrap h2 {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--primary);
+    line-height: 1.4;
+  }
+  .section-title-wrap .sub {
+    font-size: 14px;
+    color: var(--text-light);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* ─── TYPOGRAPHY ─── */
+  p {
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: var(--text-mid);
+    text-align: justify;
+  }
+  h3 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 36px 0 16px;
+    padding-right: 14px;
+    border-right: 4px solid var(--accent);
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+  h4 {
+    font-family: 'Cairo', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--secondary);
+    margin: 24px 0 12px;
+    page-break-after: avoid;
+    break-after: avoid;
+  }
+
+  /* ─── QUOTE BLOCK ─── */
+  .quote-block {
+    background: var(--bg-light);
+    border-right: 5px solid var(--accent);
+    padding: 22px 26px;
+    margin: 28px 0;
+    border-radius: 0 8px 8px 0;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--text);
+    font-style: italic;
+    line-height: 2;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .quote-block .attribution {
+    display: block;
+    margin-top: 12px;
+    font-size: 13.5px;
+    color: var(--text-light);
+    font-style: normal;
+    font-family: 'Cairo', sans-serif;
+    text-align: left;
+  }
+
+  /* ─── BOXES ─── */
+  .box {
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 28px 0;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .box-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .box-content { flex: 1; }
+  .box-content strong {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .box-content p { margin: 0; font-size: 15px; }
+  .box.warn { background: var(--red-light); border: 1px solid #e8c0c0; }
+  .box.warn .box-icon, .box.warn strong { color: var(--red-warn); }
+  .box.info { background: var(--green-light); border: 1px solid #b8d8c0; }
+  .box.info .box-icon, .box.info strong { color: var(--green-ok); }
+  .box.note { background: #fef9ec; border: 1px solid #e8d990; }
+  .box.note .box-icon, .box.note strong { color: #7a5c00; }
+
+  /* ─── COMPARISON TABLE ─── */
+  .comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 32px 0;
+    font-size: 14.5px;
+    box-shadow: var(--shadow);
+    border-radius: 10px;
+    overflow: hidden;
+    page-break-inside: avoid; /* حماية الجداول من الانقسام البشع في الـ PDF */
+    break-inside: avoid;
+  }
+  .comp-table thead tr {
+    background: var(--primary);
+    color: white;
+  }
+  .comp-table thead th {
+    padding: 16px 18px;
+    text-align: right;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+  }
+  .comp-table tbody tr:nth-child(even) { background: var(--bg-light); }
+  .comp-table td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    line-height: 1.8;
+  }
+  .comp-table td:first-child {
+    font-weight: 600;
+    color: var(--primary);
+    width: 25%;
+    border-left: 1px solid var(--border-light);
+  }
+  .check { color: #1a7a3a; font-weight: 700; }
+  .cross { color: #8b1a1a; font-weight: 700; }
+  .warn-icon { color: #c87a00; font-weight: 700; }
+
+  /* ─── TIMELINE ─── */
+  .timeline {
+    position: relative;
+    padding-right: 30px;
+    margin: 32px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--accent), var(--secondary));
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 32px;
+    padding-right: 28px;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    right: -8px; top: 6px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+  .tl-year {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--accent-light);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    font-family: 'Cairo', sans-serif;
+  }
+  .tl-content {
+    background: var(--bg-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+  .tl-content strong { color: var(--primary); }
+
+  /* ─── DIAGRAM ─── */
+  .method-diagram {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    margin: 36px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .method-card {
+    background: var(--bg-light);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 26px 22px;
+    text-align: center;
+  }
+  .method-card.badis { border-color: var(--secondary); }
+  .method-card.qutb { border-color: var(--red-warn); }
+  .method-card .card-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+  .method-card.badis .card-title { color: var(--secondary); border-color: var(--secondary); }
+  .method-card.qutb .card-title { color: var(--red-warn); border-color: var(--red-warn); }
+  .method-step {
+    background: white;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 8px 0;
+    font-size: 14px;
+    border: 1px solid var(--border-light);
+    color: var(--text-mid);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vs-circle {
+    background: var(--primary);
+    color: white;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+  }
+
+  /* ─── LEVEL CARDS ─── */
+  .level-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 32px 0;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .level-card {
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    border: 2px solid transparent;
+  }
+  .level-card.l1 { background: var(--green-light); border-color: #a0d0b0; }
+  .level-card.l2 { background: #fff7ec; border-color: #e8c07a; }
+  .level-card.l3 { background: var(--red-light); border-color: #e8a0a0; }
+  .level-card .lnum {
+    font-size: 2.2rem;
+    font-weight: 900;
+    font-family: 'Cairo', sans-serif;
+    margin-bottom: 8px;
+    display: block;
+  }
+  .level-card.l1 .lnum { color: #1a7a3a; }
+  .level-card.l2 .lnum { color: #c87a00; }
+  .level-card.l3 .lnum { color: var(--red-warn); }
+  .level-card .ltitle {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .level-card p { font-size: 13.5px; color: var(--text-light); margin: 0; text-align: center; }
+
+  /* ─── SOURCES ─── */
+  .sources-list {
+    list-style: none;
+    margin: 24px 0;
+  }
+  .sources-list li {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    font-size: 15px;
+    color: var(--text-mid);
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .src-num {
+    background: var(--accent);
+    color: white;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .src-text strong { color: var(--primary); display: block; }
+  .src-text em { font-size: 13.5px; color: var(--text-light); }
+
+  /* ─── CONCLUSION ─── */
+  .conclusion-box {
+    background: var(--primary);
+    color: white;
+    border-radius: 14px;
+    padding: 40px;
+    margin: 40px 0;
+    position: relative;
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .conclusion-box::before {
+    content: '؟';
+    position: absolute;
+    left: 30px; top: 20px;
+    font-size: 8rem;
+    font-family: 'Amiri', serif;
+    opacity: 0.06;
+    color: white;
+  }
+  .conclusion-box h3 {
+    color: var(--accent-light);
+    border-right-color: var(--accent-light);
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+  .conclusion-box p { color: rgba(255,255,255,0.9); font-size: 16px; }
+  .conclusion-items {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .ci {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 16px;
+    font-size: 14.5px;
+    color: rgba(255,255,255,0.85);
+  }
+  .ci strong { color: var(--accent-light); display: block; margin-bottom: 6px; font-size: 13.5px; }
+
+  /* ─── FOOTER ─── */
+  .doc-footer {
+    background: var(--bg-light);
+    border-top: 3px solid var(--primary);
+    padding: 50px 0;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .doc-footer .footer-logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.6rem;
+    color: var(--primary);
+    font-weight: 700;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  /* ─── CSS PRINT PROPERTIES IMPORTANT FOR PDF TWEAKS ─── */
+  @media print {
+    body {
+      background: #ffffff;
+      -webkit-print-color-adjust: exact; /* الحفاظ على الألوان والخلفيات الداكنة عند الحفظ */
+      print-color-adjust: exact;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0 20px;
+    }
+    .cover {
+      height: 95vh; /* ضبط أبعاد الغلاف في الطباعة */
+    }
+    /* منع كسر الجداول والعناصر الحركية بمنتصف الصفحة */
+    .comp-table, .box, .quote-block, .timeline, .method-diagram, .level-cards, .conclusion-box {
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+    h2, h3, h4 {
+      page-break-after: avoid !important;
+      break-after: avoid !important;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .cover { padding: 60px 24px; }
+    .cover h1 { font-size: 2.2rem; }
+    .container { padding: 0 20px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .method-diagram { grid-template-columns: 1fr; }
+    .vs-circle { display: none; }
+    .level-cards { grid-template-columns: 1fr; }
+    .conclusion-items { grid-template-columns: 1fr; }
+    .cover-meta { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+  <div class="cover-badge">دراسة علمية مقارنة</div>
+  <h1>منهج سيد قطب وجمعية العلماء المسلمين الجزائريين</h1>
+  <h2>من منهج ابن باديس والإبراهيمي إلى تحديات الحاضر — مقارنة منهجية وتحليل تأثيري</h2>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="label">الموضوع</span>
+      <span class="value">الفكر الإسلامي الجزائري المعاصر</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">المصادر</span>
+      <span class="value">أكاديمية موثّقة</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="label">تاريخ الإعداد</span>
+      <span class="value">يونيو 2026</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TABLE OF CONTENTS ═══ -->
+<div class="toc-section">
+  <div class="container">
+    <div class="toc-title">فهرس الدراسة</div>
+    <div class="toc-grid">
+      <div class="toc-item"><span class="toc-num">١</span> تمهيد ومنهج الدراسة</div>
+      <div class="toc-item"><span class="toc-num">٢</span> المنهج الأصيل لجمعية العلماء (1931–1962)</div>
+      <div class="toc-item"><span class="toc-num">٣</span> منهج سيد قطب — السياق والمراحل</div>
+      <div class="toc-item"><span class="toc-num">٤</span> المقارنة المنهجية الجوهرية</div>
+      <div class="toc-item"><span class="toc-num">٥</span> مسارات دخول التأثير القطبي</div>
+      <div class="toc-item"><span class="toc-num">٦</span> الجمعية المعاصرة (1989–2025)</div>
+      <div class="toc-item"><span class="toc-num">٧</span> مظاهر التأثير الموثّقة</div>
+      <div class="toc-item"><span class="toc-num">٨</span> موقف العلماء من المنهجين</div>
+      <div class="toc-item"><span class="toc-num">٩</span> الخلاصة والحكم العلمي</div>
+      <div class="toc-item"><span class="toc-num">١٠</span> المصادر والمراجع</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 1 ═══ -->
+<div class="study-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">١</div>
+      <div class="section-title-wrap">
+        <h2>تمهيد ومنهج الدراسة</h2>
+        <div class="sub">الإطار المنهجي وتحديد مستويات التحليل</div>
+      </div>
+    </div>
+
+    <p>
+      تندرج هذه الدراسة ضمن حقل المقارنة الفكرية بين المناهج الإصلاحية الإسلامية، وتتناول بالتحليل والتدقيق سؤالاً جوهرياً: هل تتوافق جمعية العلماء المسلمين الجزائريين في مسارها المعاصر مع منهجها التأسيسي الذي وضعه الإمام عبد الحميد ابن باديس والعلامة محمد البشير الإبراهيمي، أم أن تيارات فكرية دخيلة — وفي مقدمتها الأدبيات القطبية والإخوانية — أحدثت تحولات منهجية جوهرية في مسار الجمعية؟
+    </p>
+
+    <p>
+      يستلزة الإجابة عن هذا السؤال التمييز الدقيق بين ثلاثة مستويات من التحليل: مستوى المنهج العقدي والفقهي، ومستوى منهج الدعوة والتغيير، ومستوى التحالفات التنظيمية والسياسية. وقد اعتمدت هذه الدراسة على مصادر أولية — آثار ابن باديس والإبراهيمي، وكتب سيد قطب الأصلية — وعلى دراسات المؤرخ الدكتور أبي القاسم سعد الله شيخ المؤرخين الجزائريين في كتابه "الحركة الوطنية الجزائرية"، وعلى التوثيق الإعلامي والأكاديمي للمرحلة المعاصرة.
+    </p>
+
+    <div class="box note">
+      <div class="box-icon">📌</div>
+      <div class="box-content">
+        <strong>ملاحظة منهجية</strong>
+        <p>تُميّز هذه الدراسة بين سيد قطب في مرحلتيه: المرحلة الأدبية الأولى (قبل 1952) والمرحلة الحركية المتأخرة (الظلال ومعالم في الطريق، 1954–1966)، إذ الخلاف الجوهري ينصبّ على المرحلة الثانية.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 2 ═══ -->
+<div class="study-section" style="background: var(--bg-section);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٢</div>
+      <div class="section-title-wrap">
+        <h2>المنهج الأصيل لجمعية العلماء (1931–1962)</h2>
+        <div class="sub">ابن باديس والإبراهيمي — الأسس والثوابت</div>
+      </div>
+    </div>
+
+    <h3>أولاً: التأسيس والمبادئ</h3>
+    <p>
+      تأسست جمعية العلماء المسلمين الجزائريين في الخامس من مايو 1931 في نادي الترقي بالعاصمة الجزائرية، وأعلن مؤسسوها منذ البداية أنها "دينية تهذيبية تسعى لخدمة الدين والمجتمع، لا تتدخل في السياسة ولا تشتغل بها." وقد رصد الدكتور أبو القاسم سعد الله في "الحركة الوطنية الجزائرية" خمسة روافد أسهمت في تشكيل فكر الجمعية: تأثير الشيخ محمد عبده وفكرة الاجتهاد، وتأثير مجلة المنار وكتب ابن تيمية وابن القيم والشوكاني، والثورة التعليمية لابن باديس، والوقع النفسي للاستعمار، وعودة المصلحين من الحجاز.
+    </p>
+
+    <div class="quote-block">
+      "مبدأ جمعية العلماء يرمي إلى غاية جليلة، فالمبدأ هو العلم، والغاية هي تحرير الشعب الجزائري، والتحرير في نظرها قسمان: تحرير العقول والأرواح، وتحرير الأبدان والأوطان، والأول أصل للثاني."
+      <span class="attribution">— الشيخ محمد البشير الإبراهيمي، رئيس جمعية العلماء المسلمين الجزائريين</span>
+    </div>
+
+    <h3>ثانياً: الركائز المنهجية الأصيلة</h3>
+    <p>
+      يمكن تلخيص المنهج الباديسي الأصيل في أربع ركائز جوهرية: <strong>التدرج التربوي</strong> القائم على التعليم والتزكية بوصفهما مقدمتين ضروريتين لأي تغيير حقيقي؛ و<strong>الوحدة الوطنية الجامعة</strong> المتجسدة في شعار "الإسلام ديننا، والعربية لغتنا، والجزائر وطننا"؛ و<strong>البُعد عن التكفير والإقصاء</strong> إذ لم يثبت عن ابن باديس ولا الإبراهيمي استعمال مصطلح "الجاهلية" على المجتمعات المسلمة المعاصرة؛ و<strong>الفقه الأصولي الرصين</strong> إذ كان ابن باديس مفسراً وفقيهاً بالمعنى الاصطلاحي الدقيق، وتفسيره "مجالس التذكير" يجمع بين الاستنباط الفقهي والتربية الروحية.
+    </p>
+
+    <div class="quote-block">
+      "لقد خاض ابن باديس معركته في ميدان الهوية لا ميدان السياسة الضيقة."
+      <span class="attribution">— الدكتور أبو القاسم سعد الله، "التاريخ الثقافي للجزائر"</span>
+    </div>
+
+    <h3>ثالثاً: الروافد الفكرية للجمعية الأصيلة</h3>
+    <p>
+      رصد الباحثون في مركز تفسير للدراسات القرآنية ما يميز منهج ابن باديس في التجديد: "التجديد الحقيقي الذي انطلق منه ابن باديس هو من الإسلام وبالإسلام، بينما نقطة البدء في بعض مسارات التغريب غربية غريبة." وهذه الملاحظة المنهجية دقيقة، إذ أن ابن باديس — على تأثره بمحمد عبده — لم يقع في الإفراط في التأويل العقلاني.
+    </p>
+  </div>
+</div>
+
+<!-- ═══ SECTION 3 ═══ -->
+<div class="study-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٣</div>
+      <div class="section-title-wrap">
+        <h2>منهج سيد قطب — السياق والمراحل</h2>
+        <div class="sub">من الأديب إلى المنظّر الحركي</div>
+      </div>
+    </div>
+
+    <h3>مراحل فكر سيد قطب</h3>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-year">1929 – 1948</span>
+        <div class="tl-content">
+          <strong>المرحلة الأدبية:</strong> قطب الأديب والناقد الاجتماعي. تأثر بعباس محمود العقاد. كتاباته في هذه المرحلة لا إشكال منهجياً فيها من الناحية الفقهية.
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1948 – 1954</span>
+        <div class="tl-content">
+          <strong>مرحلة الانتقال:</strong> زيارة الولايات المتحدة (1948–1950) وتأثيرها على مواقفه من الحضارة الغربية. البدء في كتابة "في ظلال القرآن". مرحلة التحول نحو الإسلام الحركي.
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">1954 – 1966</span>
+        <div class="tl-content">
+          <strong>المرحلة السجنية الحركية (الأخطر منهجياً):</strong> إعادة كتابة الظلال في السجن. تبلور مفاهيم الجاهلية والحاكمية والطليعة المؤمنة في "معالم في الطريق" (1964). إعدامه في أغسطس 1966.
+        </div>
+      </div>
+    </div>
+
+    <h3>المفاهيم الإشكالية في فكر قطب المتأخر</h3>
+
+    <p>وضّح معهد المعارف الحكمية للدراسات الدينية تشخيصاً دقيقاً لمنهج قطب: طرح نظريته القائمة على أساسين متناقضين هما الحاكمية والجاهلية، واعتبر أنه "ليس هناك منطقة وسطى بينهما، فالأمة إما أن تخضع للحاكمية، وإما أن تخضع للجاهلية." وأكد المعهد المصري للدراسات في دراسته "الحاكمية بين حسن البنا وسيد قطب" أن قطب وضع وصف "الجاهلية المعاصرة" لهذه المجتمعات "على اعتبارها تتبع سنن جاهلية ما قبل الإسلام."</p>
+
+    <div class="quote-block">
+      "ونحن اليوم في جاهلية كالجاهلية التي عاصرها الإسلام، أو أظلم، كل ما حولنا جاهلية."
+      <span class="attribution">— سيد قطب, "معالم في الطريق"، ص 11</span>
+    </div>
+
+    <div class="quote-block">
+      "ولابد لهذه الطليعة التي تعزم هذه العزمة من معالم في الطريق، ولهذه الطليعة المرجوة المرتقبة كتبت معالم في الطريق."
+      <span class="attribution">— سيد قطب، المرجع نفسه، ص 11</span>
+    </div>
+
+    <div class="box warn">
+      <div class="box-icon">⚠️</div>
+      <div class="box-content">
+        <strong>الأثر على الحركات المتطرفة</strong>
+        <p>وثّق الباحثون أن أيمن الظواهري ذكر صراحةً تأثير سيد قطب في تكوينه الفكري. كما استندت الجماعة الإسلامية المسلحة في الجزائر (GIA) إلى مفاهيم قطبية في تبرير عملياتها في تسعينيات القرن الماضي.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 4 ═══ -->
+<div class="study-section" style="background: var(--bg-section);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٤</div>
+      <div class="section-title-wrap">
+        <h2>المقارنة المنهجية الجوهرية</h2>
+        <div class="sub">وجوه الاشتراك والافتراق بين المنهجين</div>
+      </div>
+    </div>
+
+    <h3>جدول المقارنة الشاملة</h3>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>المعيار</th>
+          <th>ابن باديس / الإبراهيمي</th>
+          <th>سيد قطب (مرحلة مبكرة)</th>
+          <th>سيد قطب (مرحلة متأخرة)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>مفهوم الجاهلية على المسلمين</td>
+          <td><span class="check">✗ مرفوض</span></td>
+          <td><span class="check">✗ مرفوض</span></td>
+          <td><span class="warn-icon">⚠ موجود بوضوح</span></td>
+        </tr>
+        <tr>
+          <td>التكفير والإقصاء</td>
+          <td><span class="check">✗ مرفوض</span></td>
+          <td><span class="check">✗ مرفوض</span></td>
+          <td><span class="warn-icon">⚠ يُقرأ منه</span></td>
+        </tr>
+        <tr>
+          <td>التغيير بالتعليم والتدرج</td>
+          <td><span class="check">✓ أصيل ومنهجي</span></td>
+          <td><span class="check">✓ موجود</span></td>
+          <td><span class="cross">✗ تراجع لصالح الطليعة</span></td>
+        </tr>
+        <tr>
+          <td>الانتماء الوطني</td>
+          <td><span class="check">✓ الجزائر وطننا</span></td>
+          <td><span class="check">✓ معتبر</span></td>
+          <td><span class="warn-icon">⚠ يذوب في "الأمة"</span></td>
+        </tr>
+        <tr>
+          <td>الفقه الأصولي</td>
+          <td><span class="check">✓ راسخ ومعتمد</span></td>
+          <td>ضعيف نسبياً</td>
+          <td><span class="cross">✗ أضعف — توظيف حركي</span></td>
+        </tr>
+        <tr>
+          <td>العنف وسيلةً للتغيير</td>
+          <td><span class="check">✗ مرفوض في التأسيس</span></td>
+          <td><span class="check">✗ مرفوض</span></td>
+          <td><span class="warn-icon">⚠ لا يُصرّح برفضه</span></td>
+        </tr>
+        <tr>
+          <td>الاستقلالية عن السياسة</td>
+          <td><span class="check">✓ مبدأ أصيل</span></td>
+          <td>جزئية</td>
+          <td><span class="cross">✗ الدين والسياسة مدموجان</span></td>
+        </tr>
+        <tr>
+          <td>التعامل مع الحكام المسلمين</td>
+          <td>نصح وإصلاح</td>
+          <td>نصح وإصلاح</td>
+          <td><span class="warn-icon">⚠ مواجهة الطاغوت</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>مقارنة منهج التغيير</h3>
+
+    <div class="method-diagram">
+      <div class="method-card badis">
+        <div class="card-title">منهج ابن باديس والإبراهيمي</div>
+        <div class="method-step">⬅ الفرد (تعليم + تزكية)</div>
+        <div class="method-step">⬅ الأسرة والمجتمع</div>
+        <div class="method-step">⬅ الوطن والهوية</div>
+        <div class="method-step">⬅ الدولة والاستقلال</div>
+        <p style="margin-top:12px; font-size:12px; color: var(--secondary); text-align:center; font-weight:600;">من الأسفل إلى الأعلى — تدرج تربوي</p>
+      </div>
+      <div class="vs-circle">مقابل</div>
+      <div class="method-card qutb">
+        <div class="card-title">منهج سيد قطب المتأخر</div>
+        <div class="method-step">⬅ طليعة مؤمنة (عزل أولاً)</div>
+        <div class="method-step">⬅ تشخيص جاهلية المجتمع</div>
+        <div class="method-step">⬅ مواجهة الجاهلية المنظمة</div>
+        <div class="method-step">⬅ إقامة الحكم الإسلامي</div>
+        <p style="margin-top:12px; font-size:12px; color: var(--red-warn); text-align:center; font-weight:600;">قطيعة مع المجتمع ثم مواجهة</p>
+      </div>
+    </div>
+
+    <div class="box info">
+      <div class="box-icon">✅</div>
+      <div class="box-content">
+        <strong>نقاط الاشتراك الحقيقية (لا ينبغي إغفالها)</strong>
+        <p>يشترك المنهجان في رفض الاستعمار والتبعية، والدعوة إلى الإسلام، ونقد الجمود الفقهي، والاهتمام بالتعليم في المراحل المبكرة. غير أن هذه المشتركات الظاهرية تحجب فوارق منهجية عميقة.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 5 ═══ -->
+<div class="study-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٥</div>
+      <div class="section-title-wrap">
+        <h2>مسارات دخول التأثير القطبي إلى البيئة الباديسية</h2>
+        <div class="sub">البوابات التاريخية للتأثير الفكري</div>
+      </div>
+    </div>
+
+    <h3>المسار الأول: الطلاب الجزائريون في مصر</h3>
+    <p>
+      وثّقت رسالة دكتوراه من كلية الدعوة الإسلامية بجامعة الأزهر — أعدّها الباحث عبد الرحمن يوسف — أن لجماعة الإخوان المسلمين دوراً في التأثير على بعض منتسبي جمعية العلماء الجزائريين من خلال وجود مجموعات كبيرة من الجزائريين في مصر للدراسة. وقد كانت الأدبيات القطبية في تلك الحقبة (خمسينيات وستينيات القرن الماضي) في أوج انتشارها.
+    </p>
+
+    <h3>المسار الثاني: جمعية القيم وإعدام سيد قطب</h3>
+    <p>
+      تُعدّ هذه الوثيقة التاريخية من أوضح الأدلة على التعاطف مع قطب داخل البيئة الباديسية: فبعد الاستقلال أسّس بعض منتسبي البيئة الإصلاحية جمعية أطلقوا عليها "جمعية القيم"، وقد حُلّت بقرار حكومي بسبب مراسلتها السفارة المصرية احتجاجاً على حكم الإعدام الصادر في حق سيد قطب سنة 1966. وهذا الموقف التضامني الصريح يكشف عن عمق التعاطف مع قطب في أوساط بعيدة عن المركز الفكري لجمعية العلماء الأصيلة.
+    </p>
+
+    <div class="box warn">
+      <div class="box-icon">⚠️</div>
+      <div class="box-content">
+        <strong>دلالة الحادثة</strong>
+        <p>إن مراسلة السفارة المصرية احتجاجاً على إعدام قطب ليست مجرد موقف إنساني عابر، بل تعكس تبنياً فكرياً لمنهجه. وفي هذا السياق يصبح سؤال التأثير القطبي على البيئة الباديسية مشروعاً تماماً.</p>
+      </div>
+    </div>
+
+    <h3>المسار الثالث: موجة الصحوة الإسلامية (1970–1990)</h3>
+    <p>
+      شهدت الجزائر في هذه الحقبة موجة واسعة من الصحوة الإسلامية التي كانت الكتابات الإخوانية والقطبية حاضرةً فيها بقوة. وقد تشرّب كثير من الشباب الجزائري — ومنهم من انتسب لاحقاً إلى جمعية العلماء — هذه الأدبيات في الجامعات والمساجد. وقد رصد الباحثون انفجار أحداث أكتوبر 1988 وما أعقبها من تعددية سياسية كمحطة فاصلة في تعقيد المشهد الإسلامي الجزائري.
+    </p>
+
+    <h3>المسار الرابع: إعادة تأسيس الجمعية عام 1989</h3>
+    <p>
+      أُعيد تأسيس جمعية العلماء المسلمين الجزائريين رسمياً عام 1989 في ظل التعددية السياسية المستحدثة. وفي تلك المرحلة لم تكن الجمعية تستطيع استيعاب منتسبيها من منطلق انتقاء عقدي ومنهجي صارم، مما أتاح دخول أطياف فكرية متباينة تحت مظلتها.
+    </p>
+  </div>
+</div>
+
+<!-- ═══ SECTION 6 ═══ -->
+<div class="study-section" style="background: var(--bg-section);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٦</div>
+      <div class="section-title-wrap">
+        <h2>الجمعية المعاصرة (1989–2025)</h2>
+        <div class="sub">القيادات المتعاقبة والمسار الراهن</div>
+      </div>
+    </div>
+
+    <h3>رؤساء الجمعية منذ إعادة التأسيس</h3>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-year">1989 – 2011</span>
+        <div class="tl-content">
+          <strong>الشيخ أحمد حماني ثم عبد الرحمن شيبان وعلي مغربي:</strong> مرحلة إعادة البناء والتأسيس. محاولة استئناف الخط الباديسي في ظل ظروف سياسية بالغة التعقيد (العشرية السوداء).
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2011 – 2024</span>
+        <div class="tl-content">
+          <strong>الدكتور عبد الرزاق قسوم:</strong> رئيس تحرير جريدة البصائر سابقاً. أكاديمي في الفلسفة بجامعة الجزائر. تقلّد الرئاسة لأكثر من عقد. شهد عهده انخراطاً سياسياً ملحوظاً في أحداث الحراك الشعبي 2019.
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">2024 (مرحلة انتقالية)</span>
+        <div class="tl-content">
+          <strong>الشيخ عبد المجيد بيرم:</strong> شغل الرئاسة مرحلة انتقالية حتى انعقاد الجمعية العامة السادسة.
+        </div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-year">فبراير 2025 — الحاضر</span>
+        <div class="tl-content">
+          <strong>الدكتور عبد الحليم قابة (الرئيس الحالي):</strong> فاز في الجمعية العامة السادسة بـ 420 صوتاً مقابل 112 صوتاً للمنافس الدكتور عمار طالبي. متخصص في القراءات القرآنية، حاصل على دكتوراه من جامعة الجزائر. درس في دمشق وأم درمان ومكة المكرمة. شغل عدة مناصب في الجمعية من قبل: عضوية المكتب الوطني، مكلفاً بالفتوى، ثم نائباً للرئيس.
+        </div>
+      </div>
+    </div>
+
+    <div class="box info">
+      <div class="box-icon">📋</div>
+      <div class="box-content">
+        <strong>سيرة الرئيس الحالي — ملاحظة منهجية</strong>
+        <p>تخصص عبد الحليم قابة في القراءات القرآنية وله مؤلفات في هذا الحقل ("القراءات القرآنية: تاريخها، ثبوتها، حجيتها وأحكامها"). هذا التخصص الفقهي الدقيق لا يُشير بذاته إلى توجه قطبي أو إخواني. غير أن سيرته الأكاديمية تشمل دراسة في سوريا وأم درمان، وهما بيئتان كانتا في حقبة الثمانينيات والتسعينيات مشبعتين بالأدبيات الإخوانية.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 7 ═══ -->
+<div class="study-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٧</div>
+      <div class="section-title-wrap">
+        <h2>مظاهر التأثير الموثّقة في المسار المعاصر</h2>
+        <div class="sub">ما يمكن إثباته وما لا يمكن إثباته</div>
+      </div>
+    </div>
+
+    <h3>مستويات التأثير الثلاثة</h3>
+
+    <div class="level-cards">
+      <div class="level-card l1">
+        <span class="lnum">١</span>
+        <span class="ltitle">المستوى الأخف</span>
+        <p>التأثير الأدبي والثقافي: قراءة كتب قطب في الأدب والنقد الاجتماعي دون تبنّي مفاهيمه العقدية. غير مُشكِل بذاته.</p>
+      </div>
+      <div class="level-card l2">
+        <span class="lnum">٢</span>
+        <span class="ltitle">المستوى المتوسط</span>
+        <p>تبنّي المفاهيم الحركية كـ"المشروع الإسلامي" و"الحاكمية" بصورتها القطبية دون اعتماد التكفير. هذا هو المقلق منهجياً.</p>
+      </div>
+      <div class="level-card l3">
+        <span class="lnum">٣</span>
+        <span class="ltitle">المستوى الأشد خطراً</span>
+        <p>التحالفات التنظيمية الفعلية مع الإخوان المسلمين، مما يُفقد الجمعية استقلالية منهجها الباديسي الأصيل.</p>
+      </div>
+    </div>
+
+    <h3>أولاً: على مستوى الخطاب</h3>
+    <p>
+      لاحظ باحثون في الحركات الإسلامية الجزائرية أن خطاب الجمعية المعاصر يتضمن أحياناً مفردات "الحاكمية" و"المشروع الإسلامي" غير الموجودة في أدبيات ابن باديس الأصلية. كذلك يظهر تعاطف مع قضايا الإخوان في المنطقة العربية يتجاوز أحياناً البُعد الإنساني نحو التضامن الحركي.
+    </p>
+
+    <h3>ثانياً: على مستوى الانخراط السياسي</h3>
+    <p>
+      قدّمت الجمعية في ظل الحراك الشعبي 2019 مبادرةً سياسية تتمحور حول "تفعيل المادتين السابعة والثامنة من الدستور وإعطاء الكلمة للشعب ليختار من يقود المرحلة الانتقالية." هذا الانخراط السياسي المباشر يتجاوز الدور التربوي الذي أرساه ابن باديس، وإن كان الإبراهيمي قد انخرط في السياسة في مرحلة لاحقة أيضاً.
+    </p>
+
+    <h3>ثالثاً: على مستوى العلاقات المؤسسية</h3>
+    <p>
+      رصدت الدراسات الأكاديمية أن وجود الجزائريين الدارسين في مصر أيام الصحوة الإسلامية — حيث كانت الأدبيات الإخوانية والقطبية في ذروة انتشارها — أسهم في دخول هذه الأدبيات إلى البيئة الجزائرية، وبعضهم صار لاحقاً في صفوف الجمعية أو في محيطها.
+    </p>
+
+    <div class="box note">
+      <div class="box-icon">🔍</div>
+      <div class="box-content">
+        <strong>تحذير منهجي: ما لا يمكن إثباته بيقين</strong>
+        <p>تبقى نسبة المتأثرين بالمنهج القطبي من إجمالي القيادة الحالية، وما إذا كان التأثير وصل إلى درجة تبنّي التكفير والجاهلية أم بقي في مستوى التعاطف الحركي — مسألتان لا تُحسمان بدراسة ميدانية معمّقة غير متوفرة حتى الآن للعموم.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 8 ═══ -->
+<div class="study-section" style="background: var(--bg-section);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٨</div>
+      <div class="section-title-wrap">
+        <h2>موقف العلماء المعتبرين من المنهجين</h2>
+        <div class="sub">شهادات العلماء وتقييماتهم</div>
+      </div>
+    </div>
+
+    <h3>في تقييم منهج ابن باديس</h3>
+    <p>
+      يُثني علماء أهل السنة على منهج ابن باديس بوجه عام باعتباره سلفياً إصلاحياً معتدلاً. وقد أشار الشيخ الألباني في "سلسلة الأحاديث الضعيفة" إلى ابن باديس بإعجاب علمي. وقال المؤرخ الدكتور أبو القاسم سعد الله إنه "لا تكاد توجد منظمة وطنية تركت بصماتها على الحياة الجزائرية وأثّرت على عقلية أهلها تأثيراً واضحاً مثلما فعلت جمعية العلماء."
+    </p>
+
+    <h3>في تقييم منهج سيد قطب المتأخر</h3>
+
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>العالم</th>
+          <th>موقفه من سيد قطب المتأخر</th>
+          <th>المصدر</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>الشيخ ابن باز (رحمه الله)</td>
+          <td>أثنى على القطب الأديب أولاً، ثم نبّه إلى أخطاء في كتبه العقدية المتأخرة. موقفه تطوّر من الثناء إلى التنبيه.</td>
+          <td>موقع الشيخ ابن باز الرسمي، فتوى رقم 1546</td>
+        </tr>
+        <tr>
+          <td>الشيخ الألباني (رحمه الله)</td>
+          <td>انتقد "معالم في الطريق" وحذّر من مآلاته المنهجية الخطيرة.</td>
+          <td>السلسلة الضعيفة — تعليقات متفرقة</td>
+        </tr>
+        <tr>
+          <td>الشيخ ابن عثيمين (رحمه الله)</td>
+          <td>نبّه إلى إشكاليات في بعض كتاباته المتأخرة المتعلقة بالعقيدة.</td>
+          <td>أشرطة الدروس العلمية</td>
+        </tr>
+        <tr>
+          <td>الشيخ ربيع المدخلي</td>
+          <td>نقد موسّع ومطوّل في "العواصم مما في كتب سيد قطب من القواصم".</td>
+          <td>الكتاب المذكور، مطبوع</td>
+        </tr>
+        <tr>
+          <td>الشيخ يوسف القرضاوي (رحمه الله)</td>
+          <td>دافع عنه وميّز بين مراحله، مع الإشارة إلى وجود ملاحظات في قضيتي التكفير والجاهلية.</td>
+          <td>مناقشات معلنة متعددة</td>
+        </tr>
+        <tr>
+          <td>الشيخ محمد الأمين الشنقيطي (رحمه الله)</td>
+          <td>أشار إلى أن تفسيره لا يُعتمد في الأحكام الفقهية لافتقاره للأدوات الأصولية.</td>
+          <td>تعليقات منقولة في كتب الطلاب</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="quote-block">
+      "أشار الشيخ ابن باز وكان قبل يثني عليه، ثم بعد ذلك رجعوا إلى الكلام فيه، وكانوا قبل يثنون عليه ثم بعد ذلك رجعوا إلى الكلام فيه وتضليله."
+      <span class="attribution">— نقلاً عن موقع الإسلام العتيق في سياق تناول موقف علماء الحديث من قطب</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 9 ═══ -->
+<div class="study-section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">٩</div>
+      <div class="section-title-wrap">
+        <h2>الخلاصة والحكم العلمي</h2>
+        <div class="sub">تقييم موضوعي مبني على ما تقدّم</div>
+      </div>
+    </div>
+
+    <div class="conclusion-box">
+      <h3>الحكم الإجمالي على السؤال المطروح</h3>
+      <p>
+        المنهجان لا يتطابقان، والفجوة بينهما ليست هامشية، بل تمسّ أصول منهج الدعوة والتغيير والموقف من المجتمع. جمعية العلماء المسلمين الجزائريين في تأسيسها الأول أقرب إلى المنهج الإصلاحي السلفي المعتدل، بينما ينتهي قطب في مرحلته الأخيرة إلى منهج حركي ذي إشكاليات عقدية موثّقة.
+      </p>
+      <div class="conclusion-items">
+        <div class="ci">
+          <strong>✓ ما يمكن إثباته بيقين</strong>
+          دخول أفراد ذوي توجه قطبي/إخواني في هياكل الجمعية منذ 1989.
+        </div>
+        <div class="ci">
+          <strong>✓ ما يمكن إثباته بيقين</strong>
+          تحوّل في الخطاب من الإصلاح التربوي البحت نحو الانخراط السياسي المباشر.
+        </div>
+        <div class="ci">
+          <strong>✓ ما يمكن إثباته بيقين</strong>
+          تعاطف تاريخي موثّق مع سيد قطب داخل البيئة المنتسبة للجمعية منذ 1966.
+        </div>
+        <div class="ci">
+          <strong>⚠️ ما يحتاج دراسة أعمق</strong>
+          نسبة المتأثرين بالمنهج القطبي في القيادة الحالية وعمق هذا التأثير.
+        </div>
+      </div>
+    </div>
+
+    <h3>أسباب عدم التطابق مع المنهج الباديسي الأصيل</h3>
+    <p>الجمعية اليوم ليست جمعية ابن باديس بالمعنى المنهجي الدقيق، وذلك لثلاثة أسباب جوهرية:</p>
+
+    <div style="margin: 20px 0;">
+      <div class="method-step" style="padding: 14px 18px; margin-bottom: 10px; background: var(--bg-light); border-radius: 8px; border: 1px solid var(--border);">
+        <span style="background: var(--primary); color: var(--accent-light); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">١</span>
+        <span><strong>غياب الفقهاء الأصوليين</strong> من طراز ابن باديس والإبراهيمي اللذين جمعا بين العلم الشرعي الرصين والرؤية الإصلاحية.</span>
+      </div>
+      <div class="method-step" style="padding: 14px 18px; margin-bottom: 10px; background: var(--bg-light); border-radius: 8px; border: 1px solid var(--border);">
+        <span style="background: var(--primary); color: var(--accent-light); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">٢</span>
+        <span><strong>تمييع الفصل</strong> بين الدور التربوي والدور السياسي الحركي الذي كان ركيزة أصيلة في منهج ابن باديس.</span>
+      </div>
+      <div class="method-step" style="padding: 14px 18px; margin-bottom: 10px; background: var(--bg-light); border-radius: 8px; border: 1px solid var(--border);">
+        <span style="background: var(--primary); color: var(--accent-light); width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0;">٣</span>
+        <span><strong>تعايش توجهات متنافرة</strong> داخل مظلة واحدة دون تحرير منهجي صريح يُحدد هوية الجمعية الفكرية بدقة.</span>
+      </div>
+    </div>
+
+    <div class="box note">
+      <div class="box-icon">⚖️</div>
+      <div class="box-content">
+        <strong>تحذير من التعميم</strong>
+        <p>وصف الجمعية المعاصرة بأنها "جمعية إخوانية قطبية" يظل تعميماً غير دقيق، لأن فيها من لا يزال على الخط الباديسي الأصيل. والتجاذب بين التيارين هو في الواقع ديناميكية داخلية لم تُحسم بعد، والأمانة العلمية تقتضي إثبات ما ثبت ووقف ما لم يثبت.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SECTION 10 ═══ -->
+<div class="study-section" style="background: var(--bg-section);">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-num">١٠</div>
+      <div class="section-title-wrap">
+        <h2>المصادر والمراجع</h2>
+        <div class="sub">المصادر الأولية والدراسات الأكاديمية والمصادر الصحفية الموثّقة</div>
+      </div>
+    </div>
+
+    <h3>أولاً: المصادر الأولية</h3>
+    <ul class="sources-list">
+      <li>
+        <span class="src-num">١</span>
+        <div class="src-text">
+          <strong>ابن باديس، عبد الحميد — "آثار ابن باديس" (جمع وتحقيق: عمار طالبي)</strong>
+          <em>دار الغرب الإسلامي، بيروت — المصدر الأول للمنهج الباديسي الأصيل</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">٢</span>
+        <div class="src-text">
+          <strong>الإبراهيمي، محمد البشير — "آثار الإبراهيمي" (جمع: أبناؤه)</strong>
+          <em>دار الغرب الإسلامي — المصدر الثاني لمنهج المؤسسين</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">٣</span>
+        <div class="src-text">
+          <strong>قطب، سيد — "معالم في الطريق"</strong>
+          <em>دار الشروق — المصدر المباشر لمفاهيم الجاهلية والطليعة والحاكمية</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">٤</span>
+        <div class="src-text">
+          <strong>قطب، سيد — "في ظلال القرآن" (الطبعة المنقّحة السجنية)</strong>
+          <em>دار الشروق — التفسير الحركي بأسلوبه المتأخر</em>
+        </div>
+      </li>
+    </ul>
+
+    <h3>ثانياً: الدراسات والمراجع الأكاديمية</h3>
+    <ul class="sources-list">
+      <li>
+        <span class="src-num">٥</span>
+        <div class="src-text">
+          <strong>سعد الله، أبو القاسم — "الحركة الوطنية الجزائرية"</strong>
+          <em>المؤسسة الوطنية للكتاب، الجزائر، 1992 — المرجع التاريخي الأعمق في تاريخ جمعية العلماء</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">٦</span>
+        <div class="src-text">
+          <strong>سعد الله، أبو القاسم — "التاريخ الثقافي للجزائر"</strong>
+          <em>دار الغرب الإسلامي — يوضح منهج ابن باديس في ميدان الهوية لا السياسة</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">٧</span>
+        <div class="src-text">
+          <strong>المدخلي، ربيع — "العواصم مما في كتب سيد قطب من القواصم"</strong>
+          <em>دار الإمام أحمد — النقد المنهجي الأكثر تفصيلاً لكتابات قطب المتأخرة</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">٨</span>
+        <div class="src-text">
+          <strong>يوسف، عبد الرحمن — رسالة دكتوراه حول تأثير الإخوان في الجزائر</strong>
+          <em>كلية الدعوة الإسلامية، جامعة الأزهر — وثّقت التأثيرات المتبادلة بين البيئتين</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">٩</span>
+        <div class="src-text">
+          <strong>مركز تفسير للدراسات القرآنية — "جهود المدرسة الإصلاحية الجزائرية"</strong>
+          <em>tafsir.net — دراسة في تفسير ابن باديس ومنهجه المتميز</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">١٠</span>
+        <div class="src-text">
+          <strong>المعهد المصري للدراسات — "الحاكمية بين حسن البنا وسيد قطب"</strong>
+          <em>eipss-eg.org — دراسة مقارنة أكاديمية موثّقة</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">١١</span>
+        <div class="src-text">
+          <strong>مؤسسة مؤمنون بلا حدود — "معالم في الطريق: سيد قطب والتأسيس للعنف"</strong>
+          <em>mominoun.com — دراسة نقدية تحليلية معمّقة</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">١٢</span>
+        <div class="src-text">
+          <strong>موقع أواصر — "جمعية العلماء المسلمين الجزائريين — المنهج والمسار"</strong>
+          <em>awaser.net — تحليل التيارات الداخلية للجمعية بعد الاستقلال</em>
+        </div>
+      </li>
+    </ul>
+
+    <h3>ثالثاً: المصادر الصحفية والتوثيقية</h3>
+    <ul class="sources-list">
+      <li>
+        <span class="src-num">١٣</span>
+        <div class="src-text">
+          <strong>موقع elbassair.dz — جريدة البصائر الرسمية للجمعية</strong>
+          <em>قائمة المكتب الوطني للجمعية العامة السادسة (يناير 2024) — توثيق رسمي للقيادة</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">١٤</span>
+        <div class="src-text">
+          <strong>عربي21 — تقرير انتخاب عبد الحليم قابة (فبراير 2025)</strong>
+          <em>arabi21.com — توثيق أحدث انتخابات قيادة الجمعية</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">١٥</span>
+        <div class="src-text">
+          <strong>الجزيرة نت — "جمعية العلماء المسلمين الجزائريين" (الموسوعة)</strong>
+          <em>aljazeera.net — مراجعة موسوعية شاملة ومحدّثة</em>
+        </div>
+      </li>
+      <li>
+        <span class="src-num">١٦</span>
+        <div class="src-text">
+          <strong>موقع binbaz.org.sa — فتوى تقويم تفسير سيد قطب</strong>
+          <em>الموقع الرسمي للشيخ ابن باز — توثيق موقف العلماء من قطب</em>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<div class="doc-footer">
+  <div class="container">
+    <span class="footer-logo">دراسة في الفكر الإصلاحي الجزائري المعاصر</span>
+    <p>هذه الدراسة أُعدَّت للأغراض البحثية والأكاديمية · جميع الاقتباسات موثّقة من مصادرها الأصلية</p>
+    <p style="margin-top: 8px;">يونيو 2026 · جميع الحقوق محفوظة للمصادر المذكورة</p>
+  </div>
+</div>
+
+</body>
+</html>
